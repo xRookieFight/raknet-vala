@@ -10,6 +10,7 @@ executable(
         'src/main.vala',
         'src/packet/packet.vala',
         'src/packet/writer.vala',
+        'src/packet/reader.vala',
         'src/packet/factory.vala',
         'src/packet/protocol/unconnected_ping.vala',
         'src/packet/protocol/unconnected_pong.vala'
