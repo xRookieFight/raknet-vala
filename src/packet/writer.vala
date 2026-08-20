@@ -6,6 +6,15 @@ public class PacketWriter {
         data = new uint8[size];
     }
 
+    public void write_uint8(uint8 value) {
+        data[position++] = value;
+    }
+
+    public void write_uint16(uint16 value) {
+        data[position++] = (uint8) (value >> 8);
+        data[position++] = (uint8) value;
+    }
+
     public void write_uint64(uint64 value) {
         for (int i = 7; i >= 0; i--) {
             data[position++] = (uint8) (value >> (i * 8));
@@ -21,11 +30,6 @@ public class PacketWriter {
     public void write_string(string value) {
         write_uint16((uint16) value.data.length);
         write_bytes(value.data);
-    }
-
-    public void write_uint16(uint16 value) {
-        data[position++] = (uint8) (value >> 8);
-        data[position++] = (uint8) value;
     }
 
     public uint8[] finish() {
